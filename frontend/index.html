@@ -1,0 +1,455 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DiaPredict AI</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f0f7f7;
+    color: #183638;
+}
+
+header {
+    background: #075e65;
+    color: white;
+    padding: 28px 6%;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 34px;
+}
+
+header p {
+    margin: 8px 0;
+    color: #d1fae5;
+}
+
+nav {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 28px 24px;
+}
+
+.notice {
+    background: #fff8e7;
+    border-left: 4px solid #d69e2e;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    color: #785508;
+    line-height: 1.6;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #dce9e8;
+    box-shadow: 0 4px 15px #113c3d09;
+}
+
+.metric-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #087f83;
+    margin-top: 10px;
+}
+
+section {
+    margin-top: 28px;
+}
+
+h2 {
+    color: #075e65;
+    margin-top: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cedfdf;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #f8fcfc;
+}
+
+input:focus {
+    outline: 2px solid #14b8a6;
+}
+
+button {
+    background: #087f83;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 24px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 20px 8px 0 0;
+}
+
+button:hover {
+    background: #075e65;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+button.secondary {
+    background: #e2eeee;
+    color: #075e65;
+}
+
+.result {
+    background: #edf8f8;
+    padding: 22px;
+    border-radius: 12px;
+    margin-top: 24px;
+    line-height: 1.7;
+}
+
+.report {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+.small {
+    color: #587273;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+footer {
+    padding: 24px;
+    text-align: center;
+    color: #587273;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>DiaPredict AI</h1>
+<p>Diabetes Classification | Machine Learning</p>
+
+<nav>
+<a href="#performance">Performance</a>
+<a href="#prediction">AI Demonstration</a>
+<a href="#reports">Data Analysis</a>
+<a href="/docs" target="_blank">API Documentation</a>
+</nav>
+
+</header>
+
+<main class="container">
+
+<div class="notice">
+<strong>Educational Prototype</strong><br>
+Use fictional demonstration data only.
+Not for medical diagnosis or clinical decisions.
+The model was trained on a limited population dataset.
+Please do not enter personal medical information.
+</div>
+
+<section id="performance">
+
+<h2>Model Performance</h2>
+
+<div class="metrics">
+
+<div class="card">
+Accuracy
+<div class="metric-value" id="accuracy">--</div>
+</div>
+
+<div class="card">
+Precision
+<div class="metric-value" id="precision">--</div>
+</div>
+
+<div class="card">
+Recall
+<div class="metric-value" id="recall">--</div>
+</div>
+
+<div class="card">
+ROC-AUC
+<div class="metric-value" id="auc">--</div>
+</div>
+
+</div>
+
+<p class="small">
+Internal test-set evaluation only. Not clinically validated.
+</p>
+
+</section>
+
+<section class="card" id="prediction">
+
+<h2>AI Prediction Demonstration</h2>
+
+<p class="small">
+Fictional sample values are loaded below.
+Modify them only for educational testing.
+</p>
+
+<form id="predictionForm">
+
+<div class="form-grid" id="fields">
+</div>
+
+<button id="predictButton" type="submit">
+Generate AI Prediction
+</button>
+
+<button class="secondary" type="reset">
+Reset Demo
+</button>
+
+</form>
+
+<div class="result" id="result" aria-live="polite" hidden>
+
+<h2>Model Output</h2>
+
+<strong id="classification"></strong>
+
+<p id="score"></p>
+<p id="model"></p>
+
+<p class="small">
+The score is not a clinically validated diabetes risk probability.
+</p>
+
+</div>
+
+<p id="error" aria-live="polite"></p>
+
+</section>
+
+<section class="card" id="reports">
+
+<h2>Exploratory Data Analysis</h2>
+
+<img class="report" src="/reports/eda"
+alt="Six exploratory data analysis graphs">
+
+</section>
+
+<section class="card">
+
+<h2>Final Model Evaluation</h2>
+
+<img class="report" src="/reports/evaluation"
+alt="Confusion matrix, ROC curve and model performance graph">
+
+</section>
+
+<section class="card">
+
+<h2>About DiaPredict AI</h2>
+
+<p>
+DiaPredict AI is a student machine learning project
+that explores diabetes classification using
+the Pima Indians Diabetes dataset and Logistic Regression.
+</p>
+
+<p class="small">
+Dataset: OpenML 37.
+This limited dataset concerns adult women of
+Pima Indian heritage.
+External clinical validation has not been performed.
+</p>
+
+</section>
+
+</main>
+
+<footer>
+
+DiaPredict AI | Machine Learning Student Project
+
+</footer>
+
+<script>
+
+const fields = [
+    ["Pregnancies", "Pregnancies", 2, 0, 17, 1],
+    ["Glucose", "Glucose (mg/dL)", 140, 1, 199, 1],
+    ["BloodPressure", "Blood Pressure (mmHg)", 75, 1, 122, 1],
+    ["SkinThickness", "Skin Thickness (mm)", 25, 1, 99, 1],
+    ["Insulin", "Insulin (uU/mL)", 125, 1, 846, 1],
+    ["BMI", "BMI", 31.5, 0.1, 67.1, 0.1],
+    ["DiabetesPedigreeFunction", "Diabetes Pedigree Function", 0.45, 0.001, 2.42, 0.001],
+    ["Age", "Age (years)", 35, 21, 81, 1]
+];
+
+const form = document.getElementById("predictionForm");
+const container = document.getElementById("fields");
+const result = document.getElementById("result");
+const error = document.getElementById("error");
+const button = document.getElementById("predictButton");
+
+for (const [key, label, value, min, max, step] of fields) {
+
+    const div = document.createElement("div");
+
+    const title = document.createElement("label");
+    title.htmlFor = key;
+    title.textContent = label;
+
+    const input = document.createElement("input");
+    input.id = key;
+    input.name = key;
+    input.type = "number";
+    input.min = min;
+    input.max = max;
+    input.step = step;
+    input.defaultValue = value;
+    input.required = true;
+
+    div.append(title, input);
+    container.append(div);
+}
+
+async function loadMetrics() {
+
+    try {
+
+        const response = await fetch("/metrics");
+
+        if (!response.ok) {
+            throw new Error("Metrics unavailable");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("accuracy").textContent =
+            (data.accuracy * 100).toFixed(2) + "%";
+
+        document.getElementById("precision").textContent =
+            (data.precision * 100).toFixed(2) + "%";
+
+        document.getElementById("recall").textContent =
+            (data.recall * 100).toFixed(2) + "%";
+
+        document.getElementById("auc").textContent =
+            data.roc_auc.toFixed(3);
+
+    } catch (e) {
+        error.textContent = "Unable to load metrics.";
+    }
+}
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const data = {};
+
+    for (const [key] of fields) {
+        data[key] = Number(document.getElementById(key).value);
+    }
+
+    button.disabled = true;
+    error.textContent = "";
+    result.hidden = true;
+
+    try {
+
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        if (!response.ok) {
+            throw new Error("Prediction request failed");
+        }
+
+        const output = await response.json();
+
+        document.getElementById("classification").textContent =
+            output.classification;
+
+        document.getElementById("score").textContent =
+            "Positive Class Score: " +
+            output.positive_class_score.toFixed(4);
+
+        document.getElementById("model").textContent =
+            "Model: " + output.model;
+
+        result.hidden = false;
+
+    } catch (e) {
+
+        error.textContent =
+            "Unable to generate prediction. Check demo values and server.";
+
+    } finally {
+
+        button.disabled = false;
+    }
+});
+
+form.addEventListener("reset", function() {
+    result.hidden = true;
+    error.textContent = "";
+});
+
+loadMetrics();
+
+</script>
+
+</body>
+</html>
